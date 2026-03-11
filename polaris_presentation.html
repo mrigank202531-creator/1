@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mrigank Sharma — Polaris School of Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0C0F14;
+    --surface: #141820;
+    --card: #1A1F2B;
+    --border: #252C3B;
+    --accent: #C8A96E;
+    --accent2: #5B8DEF;
+    --text: #E8EAF0;
+    --muted: #6B748A;
+    --dim: #3A4155;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 56px;
+    background: rgba(12,15,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 0.25rem;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(200,169,110,0.06);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(91,141,239,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, rgba(200,169,110,0.06) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.25;
+  }
+  .hero-content { position: relative; max-width: 900px; }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(91,141,239,0.3);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.95;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-name span { color: var(--accent); font-style: italic; }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.65;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-meta {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-stat { display: flex; flex-direction: column; gap: 0.25rem; }
+  .hero-stat-n {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--accent);
+  }
+  .hero-stat-l {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 2.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    color: var(--dim); letter-spacing: 0.1em;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .hero-scroll::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--dim);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 5rem 2.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  section + section { border-top: 1px solid var(--border); }
+
+  .section-header {
+    display: flex; align-items: flex-start; gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.6rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .section-title em { color: var(--accent); font-style: italic; }
+
+  /* cards */
+  .cards { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .cards-2 { grid-template-columns: 1fr 1fr; }
+  .card {
+    background: var(--card);
+    padding: 1.75rem;
+  }
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .card-body {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* prose */
+  .prose {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 720px;
+  }
+  .prose + .prose { margin-top: 1rem; }
+
+  /* decision blocks */
+  .decision {
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 1.75rem;
+    background: var(--card);
+    margin-bottom: 1px;
+    position: relative;
+  }
+  .decision-n {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .decision-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  /* timeline */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .tl-item { position: relative; padding-bottom: 2.5rem; }
+  .tl-item::before {
+    content: '';
+    position: absolute; left: -2rem; top: 0.35rem;
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    transform: translateX(-3px);
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+  .tl-phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .tl-title {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+  .tl-items { list-style: none; }
+  .tl-items li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0.2rem 0 0.2rem 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .tl-items li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--dim);
+    font-size: 0.75rem;
+  }
+
+  /* outcome grid */
+  .outcome-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .outcome-card { background: var(--card); padding: 1.75rem; }
+  .outcome-card.full { grid-column: 1 / -1; }
+  .outcome-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.25rem 0.6rem;
+    border-radius: 2px; margin-bottom: 1rem;
+  }
+  .tag-good { background: rgba(91,239,141,0.1); color: #5BEF8D; border: 1px solid rgba(91,239,141,0.2); }
+  .tag-bad  { background: rgba(239,91,91,0.1); color: #EF5B5B; border: 1px solid rgba(239,91,91,0.2); }
+  .tag-learn{ background: rgba(200,169,110,0.1); color: var(--accent); border: 1px solid rgba(200,169,110,0.2); }
+
+  /* colleges */
+  .college-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .college-card {
+    background: var(--card); padding: 1rem 1.25rem;
+    display: flex; flex-direction: column; gap: 0.3rem;
+  }
+  .college-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem; color: var(--accent2); letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .college-name { font-size: 0.82rem; color: var(--text); font-weight: 500; line-height: 1.4; }
+
+  /* part 2 */
+  .big-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 2rem;
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .big-quote::before {
+    content: '"';
+    position: absolute; left: 0; top: -0.2rem;
+    font-size: 3rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  /* ai section */
+  .ai-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .ai-cell { background: var(--card); padding: 1.5rem 1.75rem; }
+  .ai-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; color: var(--accent); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+
+  /* footer */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center; padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px) {
+    .cards-2, .outcome-grid, .ai-row { grid-template-columns: 1fr; }
+    nav { padding: 0 1.25rem; }
+    .nav-links a { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 4rem; }
+    .hero-meta { gap: 1.5rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Mrigank Sharma · Polaris 2024</span>
+  <div class="nav-links">
+    <a href="#context">Context</a>
+    <a href="#role">Role</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#execution">Execution</a>
+    <a href="#outcome">Outcome</a>
+    <a href="#fit">Fit</a>
+    <a href="#ai">AI Usage</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Polaris School of Technology · Assignment</span>
+    <h1 class="hero-name">Mrigank<br><span>Sharma</span></h1>
+    <p class="hero-sub">Publicity Manager, Kashi Yatra 2024 — IIT BHU Varanasi. This is the story of how I rebuilt outreach from scratch to solve a misinformation crisis and elevate the quality of cultural participation.</p>
+    <div class="hero-meta">
+      <div class="hero-stat">
+        <span class="hero-stat-n">10K</span>
+        <span class="hero-stat-l">Footfall</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">11</span>
+        <span class="hero-stat-l">Partner Colleges</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">9</span>
+        <span class="hero-stat-l">Team Members</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">30+</span>
+        <span class="hero-stat-l">Days of Execution</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to read</div>
+</div>
+
+<!-- CONTEXT -->
+<section id="context">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">The <em>Problem</em> That Needed Solving</h2>
+  </div>
+
+  <div class="cards cards-2 reveal">
+    <div class="card">
+      <div class="card-label">Problem 01</div>
+      <div class="card-title">Impersonation & Misinformation</div>
+      <div class="card-body">IIT BHU shares campus space with other BHU faculties. Bad actors exploited the confusion — posing as official Kashi Yatra representatives, making fake promises, and collecting registration fees illegitimately. This caused direct, measurable damage to Kashi Yatra's credibility.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Problem 02</div>
+      <div class="card-title">Low Quality of Participation</div>
+      <div class="card-body">Outreach was untargeted. Registrations were coming in from people with little genuine cultural interest, leading to event teams receiving under-prepared participants — lowering the overall standard of the festival.</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 3rem;" class="reveal">
+    <div class="card-label" style="margin-bottom:1rem;">Partner Colleges — 11 Institutions Across Uttar Pradesh</div>
+    <div class="college-grid">
+      <div class="college-card"><span class="college-type">Outstation</span><span class="college-name">IET Lucknow</span></div>
+      <div class="college-card"><span class="college-type">Outstation</span><span class="college-name">Babu Banarasi Das University (BBDU)</span></div>
+      <div class="college-card"><span class="college-type">Outstation</span><span class="college-name">Amity University, Lucknow</span></div>
+      <div class="college-card"><span class="college-type">Outstation</span><span class="college-name">Ambalika Institute of Management & Technology</span></div>
+      <div class="college-card"><span class="college-type">Outstation · NIT</span><span class="college-name">MNNIT Allahabad</span></div>
+      <div class="college-card"><span class="college-type">Outstation · IIIT</span><span class="college-name">IIIT Allahabad</span></div>
+      <div class="college-card"><span class="college-type">Outstation</span><span class="college-name">IERT Allahabad</span></div>
+      <div class="college-card"><span class="college-type">In-City</span><span class="college-name">Mahatma Gandhi Kashi Vidyapith</span></div>
+      <div class="college-card"><span class="college-type">In-City</span><span class="college-name">School of Management Sciences (SMS)</span></div>
+      <div class="college-card"><span class="college-type">In-City</span><span class="college-name">Kashi Institute of Technology (KIT)</span></div>
+      <div class="college-card"><span class="college-type">In-City</span><span class="college-name">Udai Pratap Autonomous College</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLE -->
+<section id="role">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">What I <em>Owned</em></h2>
+  </div>
+  <div class="cards reveal" style="margin-bottom:1.5rem;">
+    <div class="card">
+      <div class="card-label">My Responsibilities</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap: 1px; background: var(--border); margin-top:0.75rem;">
+        <div style="padding:1rem; background:var(--surface);">
+          <div class="card-label">Network Design</div>
+          <div class="card-body">Built a curated ground network of culturally active individuals across all 11 partner colleges</div>
+        </div>
+        <div style="padding:1rem; background:var(--surface);">
+          <div class="card-label">Team Leadership</div>
+          <div class="card-body">Recruited & structured 8 junior coordinators, each owning a defined section of the network</div>
+        </div>
+        <div style="padding:1rem; background:var(--surface);">
+          <div class="card-label">Product Requirements</div>
+          <div class="card-body">Defined dashboard features with the publicity team — handed specs to the tech team for build</div>
+        </div>
+        <div style="padding:1rem; background:var(--surface);">
+          <div class="card-label">Decision Architecture</div>
+          <div class="card-body">Set up two-layer decision flow: daily junior sync → escalation to senior leadership</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="prose reveal">
+    I also initiated and ran a culture-specific coordination team to standardize event rules and quality-control participation — bridging my publicity team with the internal event organizers.
+  </div>
+</section>
+
+<!-- KEY DECISIONS -->
+<section id="decisions">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Three <em>Decisions</em> That Defined It</h2>
+  </div>
+  <div class="reveal">
+    <div class="decision">
+      <div class="decision-n">Decision 01 / 03</div>
+      <div class="decision-title">Curated Network over Mass Outreach</div>
+      <p class="card-body">Instead of mass messaging — WhatsApp blasts, social posts — I built a selective network of people already embedded in cultural activities at their colleges. Saying no to volume was the hard part. The instinct is always to cast the widest net. But a smaller, motivated, well-informed network outperformed a large disengaged one in both participation quality and information integrity. This single decision solved both problems simultaneously.</p>
+    </div>
+    <div class="decision" style="margin-top:1px;">
+      <div class="decision-n">Decision 02 / 03</div>
+      <div class="decision-title">Daily One-Hour Debriefs as the Nerve Center</div>
+      <p class="card-body">I ran daily one-hour meetings with my 8 junior coordinators — not to issue instructions, but to hear what was breaking at ground level and fix it in real time. At festival scale, daily meetings can feel like overhead. But these sessions meant problems that would have festered were caught before they compounded. Issues → me → seniors formed a two-layer flow that gave the team confidence their problems would be taken seriously.</p>
+    </div>
+    <div class="decision" style="margin-top:1px;">
+      <div class="decision-n">Decision 03 / 03</div>
+      <div class="decision-title">Designing the Dashboard Around Coordinator Wellbeing</div>
+      <p class="card-body">The tech team built the dashboard from scratch — but what went on it was shaped by my publicity team. Participant tracking, event specializations, registration guidance, regulated Q&A. The key insight: the dashboard had to reduce mental fatigue, not add to it. If coordinators found it burdensome, they'd abandon it and revert to informal messaging — recreating the misinformation problem from scratch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTION -->
+<section id="execution">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">How It <em>Happened</em></h2>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-phase">Weeks 1–2</div>
+      <div class="tl-title">Problem Discovery</div>
+      <ul class="tl-items">
+        <li>Mapped impersonation reports from partner colleges to identify the pattern</li>
+        <li>Assessed prior registration data to understand the participation quality gap</li>
+        <li>Identified cultural contact points across all 11 institutions</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Weeks 3–4</div>
+      <div class="tl-title">Architecture & Team Setup</div>
+      <ul class="tl-items">
+        <li>Personally onboarded curated network members — culturally active individuals at each college</li>
+        <li>Recruited and briefed 8 junior coordinators with defined ownership areas</li>
+        <li>Defined dashboard requirements with the publicity team, handed to tech team</li>
+        <li>Established the culture-specific coordination team</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Week 5 onwards</div>
+      <div class="tl-title">Live Execution</div>
+      <ul class="tl-items">
+        <li>Daily one-hour syncs with juniors to surface and solve ground-level problems</li>
+        <li>Escalation meetings with senior leadership for policy-level decisions</li>
+        <li>Proactive registration filtering — flagged groups and regions blocked before problems escalated</li>
+        <li>Dashboard went live; coordinators used it to manage participation and resolve queries</li>
+        <li>Managed security coordination at the event; strengthened checkpoint protocols mid-event in response to breach attempts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<section id="outcome">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">What <em>Worked</em> — and What Didn't</h2>
+  </div>
+  <div class="outcome-grid reveal">
+    <div class="outcome-card">
+      <span class="outcome-tag tag-good">What Worked</span>
+      <ul class="tl-items" style="list-style:none;">
+        <li>10,000 footfall achieved; 5–10 teams per event with genuine participation quality</li>
+        <li>Curated network effectively blocked impersonators — members acted as verified nodes</li>
+        <li>Participation quality improved; event teams received better-prepared competitors</li>
+        <li>Team operated for 30+ days in a disciplined, non-burnout rhythm</li>
+      </ul>
+    </div>
+    <div class="outcome-card">
+      <span class="outcome-tag tag-bad">What Didn't</span>
+      <ul class="tl-items" style="list-style:none;">
+        <li>Venue security remained hard — bad actors exploited crowd density to breach checkpoints</li>
+        <li>Registration filtering was imperfect early on; some problematic entries slipped through before patterns emerged</li>
+      </ul>
+    </div>
+    <div class="outcome-card full">
+      <span class="outcome-tag tag-learn">What I Learned</span>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; margin-top:0.5rem;">
+        <div>
+          <div class="card-label" style="margin-bottom:0.5rem;">Structure beats effort</div>
+          <div class="card-body">Building the right system solved two problems at once. The solution wasn't working harder.</div>
+        </div>
+        <div>
+          <div class="card-label" style="margin-bottom:0.5rem;">Ground-level loops are irreplaceable</div>
+          <div class="card-body">Daily debriefs consistently surfaced things I couldn't see from the top. Decision quality = information quality.</div>
+        </div>
+        <div>
+          <div class="card-label" style="margin-bottom:0.5rem;">Discipline without force</div>
+          <div class="card-body">Time-specific norms — not pushing people to limits — made the team more efficient and more committed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT -->
+<section id="fit">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Why I <em>Fit</em> This Role</h2>
+  </div>
+  <div class="reveal">
+    <div class="big-quote">I am drawn to problems that are messy at the edges — where the instructions are absent and the path forward has to be invented.</div>
+    <div class="prose">
+      At Kashi Yatra, nobody told me to rebuild the outreach model from scratch. I saw a structural flaw, decided it was mine to fix, and built a system around it. That instinct — to move from diagnosis to design to execution without waiting for permission — is something I consider fundamental to how I operate.
+    </div>
+    <div class="prose" style="margin-top:1rem;">
+      What genuinely energizes me is the space between a problem and its solution, where you have to figure out what matters and what doesn't. I find ambiguity more motivating than paralyzing. The security failures at the venue were frustrating — but they were also instructive.
+    </div>
+    <div class="prose" style="margin-top:1rem;">
+      I am applying to Polaris because I want to be in an environment that rewards initiative over compliance. I work best when trusted to own something, when I can iterate in real time, and when the people around me are equally serious about what they're building.
+    </div>
+  </div>
+</section>
+
+<!-- AI USAGE -->
+<section id="ai">
+  <div class="section-header reveal">
+    <span class="section-num">07</span>
+    <h2 class="section-title">AI Usage <em>Disclosure</em></h2>
+  </div>
+  <div class="ai-row reveal">
+    <div class="ai-cell">
+      <div class="ai-cell-label">Tool Used</div>
+      <div class="card-body">Claude by Anthropic (claude.ai) — used as a structured interviewer to extract and organise the experience.</div>
+    </div>
+    <div class="ai-cell">
+      <div class="ai-cell-label">How I Used It</div>
+      <div class="card-body">Rather than writing from scratch, I answered a series of questions Claude posed about the problem, role, decisions, phases, and outcomes. Claude then drafted the structured response from my raw answers.</div>
+    </div>
+    <div class="ai-cell">
+      <div class="ai-cell-label">How AI Shaped My Thinking</div>
+      <div class="card-body">Claude's questions helped me identify which parts of my story were genuinely interesting to an external reader. The "key decisions" framing pushed me to articulate not just what I did — but why those choices were actually difficult.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Mrigank Sharma &nbsp;·&nbsp; Kashi Yatra 2024, IIT BHU &nbsp;·&nbsp; Polaris School of Technology Assignment
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Active nav
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
